@@ -243,7 +243,13 @@ with col_dash:
 
 
 # ─── Webcam / Synthetic Selection ───
-source_mode = st.radio("Feed Source", ["Webcam (YOLO)", "Synthetic Demo"], horizontal=True, index=1)
+# On cloud (Render), no webcam is available — force synthetic mode
+IS_CLOUD = os.environ.get("RENDER") or os.environ.get("PORT")
+if IS_CLOUD:
+    source_mode = "Synthetic Demo"
+    st.info("☁️ Running in cloud mode — Synthetic Demo active")
+else:
+    source_mode = st.radio("Feed Source", ["Webcam (YOLO)", "Synthetic Demo"], horizontal=True, index=1)
 
 # ─── Start Button ───
 if st.button("▶️ Start Surveillance", type="primary", use_container_width=True):

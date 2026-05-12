@@ -1,0 +1,16 @@
+# render.yaml — Render Blueprint for Dual-Pipeline Edge AI Surveillance
+# Deploy with: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: edge-ai-surveillance
+    runtime: python
+    buildCommand: bash build.sh
+    startCommand: streamlit run app.py --server.port $PORT --server.headless true --server.address 0.0.0.0 --server.enableCORS false --server.enableXsrfProtection false
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: STREAMLIT_SERVER_HEADLESS
+        value: "true"
+      - key: STREAMLIT_BROWSER_GATHER_USAGE_STATS
+        value: "false"
